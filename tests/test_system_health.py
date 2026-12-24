@@ -2,19 +2,24 @@
 
 from __future__ import annotations
 
+from unittest.mock import MagicMock
+
 from homeassistant.core import HomeAssistant
 from homeassistant.setup import async_setup_component
 
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 
+from custom_components.forgejo import system_health
+
 from .conftest import URL
 
 
 async def _get_info(hass: HomeAssistant) -> dict:
-    """Run the registered system health callbacks."""
-    from homeassistant.components.system_health import DOMAIN as SH_DOMAIN
-
-    return await hass.data[SH_DOMAIN]["forgejo"].info_callback(hass)
+    """Run the callback the integration registers with system health."""
+    registration = MagicMock()
+    system_health.async_register(hass, registration)
+    (info_callback,) = registration.async_register_info.call_args.args
+    return await info_callback(hass)
 
 
 async def test_system_health_without_entries(hass: HomeAssistant) -> None:

@@ -1,0 +1,105 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Verbinden met Forgejo",
+        "description": "Vul het adres van je Forgejo of Gitea in en een API-token. Maak een token aan onder Instellingen → Applicaties. Alleen leesrechten is genoeg.",
+        "data": {
+          "url": "Adres",
+          "token": "API-token",
+          "verify_ssl": "SSL-certificaat controleren"
+        },
+        "data_description": {
+          "url": "Het basisadres van je Forgejo, met http of https en met de poort als die afwijkt",
+          "token": "Nodig zijn read:repository, read:issue, read:notification en read:user",
+          "verify_ssl": "Zet dit alleen uit voor een server met een zelfondertekend certificaat"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Opnieuw verbinden met Forgejo",
+        "description": "Het token voor {url} wordt niet meer geaccepteerd. Vul een nieuw token in.",
+        "data": {
+          "token": "API-token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "De server is niet bereikbaar. Controleer het adres, en of Home Assistant erbij kan.",
+      "invalid_auth": "Het token is geweigerd. Controleer of het klopt en of het de juiste leesrechten heeft.",
+      "invalid_response": "Het adres antwoordt, maar niet als een Forgejo-server. Staat er een loginproxy voor, dan moet die /api/v1 doorlaten.",
+      "unknown": "Er ging iets onverwachts mis. Kijk in het logboek van Home Assistant."
+    },
+    "abort": {
+      "already_configured": "Dit account op deze server is al ingesteld.",
+      "reauth_successful": "Opnieuw verbonden."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Repository's om te volgen",
+        "description": "Kies de repository's waarvoor je entiteiten wilt. Elke repository wordt elke vijf minuten opgehaald, dus een lange lijst geeft veel verzoeken.",
+        "data": {
+          "repositories": "Repository's"
+        }
+      }
+    },
+    "abort": {
+      "cannot_connect": "De server is niet bereikbaar om de lijst met repository's te laden."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "unread_notifications": {
+        "name": "Ongelezen meldingen"
+      },
+      "assigned_issues": {
+        "name": "Toegewezen issues"
+      },
+      "review_requests": {
+        "name": "Reviewverzoeken"
+      },
+      "version": {
+        "name": "Versie"
+      },
+      "open_issues": {
+        "name": "Open issues"
+      },
+      "open_pull_requests": {
+        "name": "Open pull requests"
+      },
+      "stars": {
+        "name": "Sterren"
+      },
+      "forks": {
+        "name": "Forks"
+      },
+      "watchers": {
+        "name": "Volgers"
+      },
+      "latest_release": {
+        "name": "Laatste release"
+      },
+      "releases": {
+        "name": "Releases"
+      },
+      "size": {
+        "name": "Grootte"
+      },
+      "last_commit": {
+        "name": "Laatste commit"
+      },
+      "latest_run_status": {
+        "name": "Status laatste run"
+      }
+    },
+    "binary_sensor": {
+      "ci_failing": {
+        "name": "CI faalt"
+      },
+      "ci_running": {
+        "name": "CI bezig"
+      }
+    }
+  }
+}

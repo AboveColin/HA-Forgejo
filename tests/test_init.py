@@ -9,10 +9,12 @@ from forgejo import (
     ForgejoConnectionError,
     ForgejoNotFoundError,
 )
+import pytest
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers import device_registry as dr
 
 from custom_components.forgejo.const import CONF_REPOSITORIES, REQUEST_TIMEOUT
 
@@ -126,3 +128,21 @@ async def test_failing_counter_does_not_fail_refresh(
     assert config_entry.state is ConfigEntryState.LOADED
     assert hass.states.get("sensor.git_example_com_assigned_issues").state == STATE_UNKNOWN
     assert hass.states.get("sensor.git_example_com_review_requests").state == "6"
+
+
+async def test_a_repository_belongs_to_its_instance(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """The repository device points at the instance, without deprecated calls."""
+    devices = {
+        device.name: device
+        for device in dr.async_entries_for_config_entry(
+            dr.async_get(hass), setup_integration.entry_id
+        )
+    }
+
+    repository = devices["example-user/example-repo"]
+    assert repository.via_device_id == devices["git.example.com"].id
+    assert "Detected that custom integration" not in caplog.text

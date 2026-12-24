@@ -72,6 +72,7 @@ class ForgejoCoordinator(DataUpdateCoordinator[ForgejoData]):
             update_interval=DEFAULT_SCAN_INTERVAL,
         )
         self.client = client
+        self.instance_device_id = ""
 
     @property
     def tracked_repositories(self) -> list[str]:

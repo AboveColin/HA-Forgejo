@@ -11,7 +11,7 @@ from homeassistant.helpers.aiohttp_client import async_get_clientsession
 
 from .const import CONF_VERIFY_SSL, REQUEST_TIMEOUT
 from .coordinator import ForgejoConfigEntry, ForgejoCoordinator
-from .entity import instance_device_info
+from .entity import instance_device_fields
 
 PLATFORMS: list[Platform] = [Platform.BINARY_SENSOR, Platform.SENSOR]
 
@@ -32,11 +32,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: ForgejoConfigEntry) -> b
     entry.runtime_data = coordinator
 
     # Register the instance device before the platforms run. The repository
-    # devices point at it with via_device, and whichever platform loads first
-    # would otherwise reference a device that does not exist yet.
-    dr.async_get(hass).async_get_or_create(
-        config_entry_id=entry.entry_id, **instance_device_info(coordinator)
+    # devices point at it, and whichever platform loads first would otherwise
+    # reference a device that does not exist yet.
+    instance_device = dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, **instance_device_fields(coordinator)
     )
+    coordinator.instance_device_id = instance_device.id
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     entry.async_on_unload(entry.add_update_listener(_async_reload_entry))

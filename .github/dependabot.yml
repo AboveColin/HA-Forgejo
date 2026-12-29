@@ -7,6 +7,11 @@ updates:
     groups:
       python:
         patterns: ["*"]
+    ignore:
+      # habluetooth 10 removed recover_adapter, and the test harness still patches it.
+      # Remove this together with the pin in requirements_test.txt.
+      - dependency-name: "habluetooth"
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
